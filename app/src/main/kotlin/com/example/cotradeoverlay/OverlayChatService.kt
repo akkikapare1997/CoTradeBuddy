@@ -110,25 +110,24 @@ class OverlayChatService :
             y = 300
         }
 
-        val view = ComposeView(this).apply {
-            setViewTreeLifecycleOwner(this@OverlayChatService)
-            setViewTreeViewModelStoreOwner(this@OverlayChatService)
-            setViewTreeSavedStateRegistryOwner(this@OverlayChatService)
+        val view = ComposeView(this)
+        view.setViewTreeLifecycleOwner(this@OverlayChatService)
+        view.setViewTreeViewModelStoreOwner(this@OverlayChatService)
+        view.setViewTreeSavedStateRegistryOwner(this@OverlayChatService)
 
-            setContent {
-                MaterialTheme(colorScheme = darkColorScheme()) {
-                    FloatingCoTradeChat(
-                        onDrag = { dx, dy ->
-                            layoutParams.x += dx.roundToInt()
-                            layoutParams.y += dy.roundToInt()
-                            windowManager.updateViewLayout(this, layoutParams)
-                        },
-                        onFocusChange = { needsKeyboard ->
-                            updateWindowFocusable(this, needsKeyboard)
-                        },
-                        onClose = { stopSelf() }
-                    )
-                }
+        view.setContent {
+            MaterialTheme(colorScheme = darkColorScheme()) {
+                FloatingCoTradeChat(
+                    onDrag = { dx, dy ->
+                        layoutParams.x += dx.roundToInt()
+                        layoutParams.y += dy.roundToInt()
+                        windowManager.updateViewLayout(view, layoutParams)
+                    },
+                    onFocusChange = { needsKeyboard ->
+                        updateWindowFocusable(view, needsKeyboard)
+                    },
+                    onClose = { stopSelf() }
+                )
             }
         }
 
